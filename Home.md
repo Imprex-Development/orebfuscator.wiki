@@ -2,7 +2,7 @@
 Welcome to the official Orebfuscator Wiki!
 
 ## What is Orebfuscator?
-Orebfuscator is plugin for CraftBukkit based Minecraft Servers that modifies packets in order to hide blocks of interest from X-Ray Clients and Texture Packs.
+Orebfuscator is plugin for CraftBukkit based Minecraft Servers that modifies packets in order to hide blocks of interest from X-Ray Clients and Texture Packs. Thus it doesn't modify your world and is safe to use.
 
 ## Features
 * Plug & Play
