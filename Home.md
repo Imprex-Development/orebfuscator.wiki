@@ -7,7 +7,7 @@ Orebfuscator is plugin for CraftBukkit based Minecraft Servers that modifies pac
 ## Features
 * Plug & Play
 * Highly configurable config
-* Support for CraftBukkit based servers 1.9+
+* Support for CraftBukkit based servers 1.9+ (only tested on spigot)
 * Obfuscate blocks based on their light level
 * Hide block entities like Chests and Furnaces
 * Make blocks in a players proximity visible based on their distance and their view
