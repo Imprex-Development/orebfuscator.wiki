@@ -1,4 +1,5 @@
-The config is divided in multiple sections. We will explain each of them in detail in the following. The current version of the config is 1 and should not be editing unless you have good reason to do so.
+The config is divided in multiple sections. We will explain each of them in detail in the following. The current version of the config is `1` and should not be editing unless you have good reason to do so.
+
 
 ## general
 
@@ -24,3 +25,28 @@ The cache is used to cache already obfuscated chunks and has two layers. Layer o
 | maximumSize | Maximum amount of chunks in memory cache. | `4096` |
 | expireAfterAccess | Time for a chunk in memory to expire. | `30000` *(30s in ms)* |
 
+
+## world
+
+There can be multiple world configs but a world can only have one world config. A world config contains a list of blocks that should be obfuscated, a list of blocks to use as obfuscation material and a list of worlds to obfuscate. The obfuscation material is weighted which means the higher the weight the higher the chance for this material to be used for obfuscation.
+
+| name | description |
+|--|--|
+| worlds | List of worlds to obfuscate. |
+| enabled | Whether the world config should be enabled. |
+| hiddenBlocks | List of blocks to obfuscated. |
+| randomBlocks | List of blocks to use as obfuscation material. |
+
+
+## proximity
+
+There can be multiple proximity configs but a world can only have one proximity config. A proximity config contains a list of blocks that should be hidden, a list of blocks to use as proximity material and a list of worlds to obfuscate. As well as a visibility distance and a boolean to enable a fast look at block check.
+
+| name | description |
+|--|--|
+| worlds | List of worlds to proximity hide. |
+| enabled | Whether the proximity config should be enabled. |
+| distance | Maximum distance between a player and a hidden block in order for it to be visible. |
+| useFastGazeCheck | Whether the player should be looking at a hidden block in order for it to be visible. (this function has big performance problems) |
+| hiddenBlocks | List of blocks to proximity hide. |
+| randomBlocks | List of blocks to use as proximity material. |
