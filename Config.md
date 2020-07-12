@@ -67,3 +67,14 @@ hiddenBlocks:
 |--|--|
 | above | Above or below the y value |
 | y | The height |
+
+## randomBlocks
+
+Random blocks are blocks that are replaced with the real ones, you can define by wich value the blocks a placed, for example
+```
+randomBlocks: {
+  stone: 4
+  diamond_ore: 1
+}
+```
+that mean by a 4/5 chance will be stone paced and by a 1/5 chance diamond_ore
