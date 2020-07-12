@@ -50,3 +50,20 @@ There can be multiple proximity configs but a world can only have one proximity 
 | useFastGazeCheck | Whether the player should be looking at a hidden block in order for it to be visible. (this function has big performance problems) |
 | hiddenBlocks | List of blocks to proximity hide. |
 | randomBlocks | List of blocks to use as proximity material. |
+
+## proximity hiddenBlocks
+
+Hidden blocks must always have a empty or defined value. When the object is empty it will obfuscate without a height limitation, for example
+```
+hiddenBlocks:
+  chest: {}
+  trapped_chest: {
+    above: true
+    y: 64
+  }
+```
+
+| name | description |
+|--|--|
+| above | Above or below the y value |
+| y | The height |
