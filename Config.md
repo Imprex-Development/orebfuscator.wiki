@@ -1,3 +1,4 @@
+
 The config is divided in multiple sections. We will explain each of them in detail in the following. The current version of the config is `1` and should not be editing unless you have good reason to do so.
 
 
@@ -32,10 +33,21 @@ There can be multiple world configs but a world can only have one world config. 
 
 | name | description |
 |--|--|
-| worlds | List of worlds to obfuscate. |
+| worlds | Set of worlds to obfuscate. |
 | enabled | Whether the world config should be enabled. |
-| hiddenBlocks | List of blocks to obfuscated. |
-| randomBlocks | List of blocks to use as obfuscation material. |
+| hiddenBlocks | Set of blocks to obfuscated. |
+| randomBlocks | Set of blocks to use as obfuscation material. |
+
+
+### randomBlocks
+
+Here is an example for randomBlocks either in a world or proximity config (they both work the same).
+```
+randomBlocks:
+  stone: 4
+  diamond_ore: 1
+```
+The block `stone` gets a weight of 4 and `diamond_ore` a weight of 1 which means `stone` has a 4/5 (80%) chance of being picked as material and `diamond_ore` 1/5 (20%).
 
 
 ## proximity
@@ -44,16 +56,17 @@ There can be multiple proximity configs but a world can only have one proximity 
 
 | name | description |
 |--|--|
-| worlds | List of worlds to proximity hide. |
+| worlds | Set of worlds to proximity hide. |
 | enabled | Whether the proximity config should be enabled. |
 | distance | Maximum distance between a player and a hidden block in order for it to be visible. |
 | useFastGazeCheck | Whether the player should be looking at a hidden block in order for it to be visible. (this function has big performance problems) |
-| hiddenBlocks | List of blocks to proximity hide. |
-| randomBlocks | List of blocks to use as proximity material. |
+| hiddenBlocks | Set of blocks to proximity hide. |
+| randomBlocks | Set of blocks to use as proximity material. |
 
-## proximity hiddenBlocks
 
-Hidden blocks must always have a empty or defined value. When the object is empty it will obfuscate without a height limitation, for example
+### proximity hiddenBlocks
+
+Here is an example for hiddenBlocks in a proximity config. A proximity hiddenBlock can have a height limitation.
 ```
 hiddenBlocks:
   chest: {}
@@ -62,19 +75,10 @@ hiddenBlocks:
     y: 64
   }
 ```
+The block `chest` has an empty height limit and will all be proximity hidden but the `trapped_chest` will only be proximity hidden above a y value of 64 (exclusive).
 
 | name | description |
 |--|--|
 | above | Above or below the y value |
-| y | The height |
+| y | y value of block (exclusive) |
 
-## randomBlocks
-
-Random blocks are blocks that are replaced with the real ones, you can define by wich value the blocks a placed, for example
-```
-randomBlocks: {
-  stone: 4
-  diamond_ore: 1
-}
-```
-that mean by a 4/5 chance will be stone paced and by a 1/5 chance diamond_ore
