@@ -1,6 +1,6 @@
 <img src="https://user-images.githubusercontent.com/8127996/90323609-eaaa3100-df63-11ea-86df-425089172a9b.png" />
 
-# 
+### 
 
 * [Home](https://github.com/Imprex-Development/Orebfuscator/wiki)
 * [Config](https://github.com/Imprex-Development/Orebfuscator/wiki/Config)
