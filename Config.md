@@ -15,7 +15,7 @@ The config is divided in multiple sections. We will explain each of them in deta
 
 ## cache
 
-The cache is used to cache already obfuscated chunks and has two layers. Layer one is a memory cache which has a max size and expire time. Layer two is a disk cache which stores flushed chunks. Chunks get flushed when they exide the expiration time or the cache reached its max size and the chunk is the oldest in terms of last access. When a chunk is request layer one gets checked first then layer two and if both don't contain the chunk it gets obfuscated and put in the first layer.
+The cache is used to cache already obfuscated chunks and has two layers. Layer one is a memory cache which has a max size and expire time. Layer two is a disk cache which stores flushed chunks. Chunks get flushed when they exide the expiration time or the cache reached its max size and the chunk is the oldest in terms of last access. When a chunk is requested layer one gets checked first then layer two and if both don't contain the chunk it gets obfuscated and put in the first layer.
 
 | name | description | default value |
 |--|--|--|
