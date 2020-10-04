@@ -1,4 +1,5 @@
 
+
 The config is divided in multiple sections. We will explain each of them in detail in the following. The current version of the config is `1` and should not be editing unless you have good reason to do so.
 
 
@@ -23,8 +24,10 @@ The cache is used to cache already obfuscated chunks and has two layers. Layer o
 | baseDirectory | Directory which the cache should be saved to once flushed from memory. This path is relative starting in the same directory as your worlds. | `'orebfuscator_cache/'` |
 | maximumOpenRegionFiles | Maximum number of concurrently open region files (file descriptors). | `256` |
 | deleteRegionFilesAfterAccess | Minimum amount of time between the last access of region file and its deletion. | `172800000‬` *(2d in ms)* |
-| maximumSize | Maximum amount of chunks in memory cache. | `4096` |
+| maximumSize | Maximum amount of chunks in memory cache. | `8192` |
 | expireAfterAccess | Time for a chunk in memory to expire. | `30000` *(30s in ms)* |
+| maximumTaskQueueSize | Maximum number of simultaneously queued disk cache tasks. | `32768` |
+| protocolLibThreads | Number of async ProtocolLib threads. | `-1` *(-1 uses processor count)* |
 
 
 ## world
