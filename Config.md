@@ -7,7 +7,7 @@ The config is divided in multiple sections. We will explain each of them in deta
 
 | name | description | default value |
 |--|--|--|
-| updateOnBlockDamage | Whether block damage (when a player is in the process digging/breaking a block) should count as block update. | `true` |
+| updateOnBlockDamage | Whether block damage (when a player is in the process of digging/breaking a block) should count as block update. | `true` |
 | bypassNotification | Notify a player that he is bypassing obfuscation. | `true` |
 | initialRadius | Depth of opaque blocks needed for obfuscation. For a value of `1` only surface blocks won't get obfuscated. If the value is `0` all blocks including surface blocks get obfuscated. | `1` |
 | updateRadius | Radius of neighboring blocks to deobfuscate once a block gets updated (break/explode/etc). | `2` |
@@ -16,7 +16,7 @@ The config is divided in multiple sections. We will explain each of them in deta
 
 ## cache
 
-The cache is used to cache already obfuscated chunks and has two layers. Layer one is a memory cache which has a max size and expire time. Layer two is a disk cache which stores flushed chunks. Chunks get flushed when they exide the expiration time or the cache reached its max size and the chunk is the oldest in terms of last access. When a chunk is requested layer one gets checked first then layer two and if both don't contain the chunk it gets obfuscated and put in the first layer.
+The cache is used to cache already obfuscated chunks and has two levels. Level one is a memory cache which has a max size and expire time. Level two is a disk cache which stores evicted chunks. Chunks get evicted when they exide the expiration time or the cache reached its max size and the chunk is the oldest in terms of last access. When a chunk is requested level one gets checked first then level two and if both don't contain the chunk it gets obfuscated and put in the first layer. Since version 5.1.0 the whole cache system is asynchronous and doesn't use the main thread anymore.
 
 | name | description | default value |
 |--|--|--|
@@ -55,7 +55,9 @@ The block `stone` gets a weight of 4 and `diamond_ore` a weight of 1 which means
 
 ## proximity
 
-There can be multiple proximity configs but a world can only have one proximity config. A proximity config contains a list of blocks that should be hidden, a list of blocks to use as proximity material and a list of worlds to obfuscate. As well as a visibility distance and a boolean to enable a fast look at block check.
+There can be multiple proximity configs but a world can only have one proximity config. A proximity config contains a list of blocks that should be hidden, a list of blocks to use as obfuscation material and a list of worlds to obfuscate. As well as a visibility distance and a boolean to enable a fast look at block check.
+
+Since version 5.2.0 there is a new `defaults` section which defines the default hide condition and if the new `useBlockBelow` obfuscation mode should be used. The `useBlockBelow` obfuscation mode will replace proximity blocks with the next valid block (valid block is a block that wouldn't be obfuscation if placed at the proximity blocks location) from below the proximity block.
 
 | name | description |
 |--|--|
@@ -63,13 +65,22 @@ There can be multiple proximity configs but a world can only have one proximity 
 | enabled | Whether the proximity config should be enabled. |
 | distance | Maximum distance between a player and a hidden block in order for it to be visible. |
 | useFastGazeCheck | Whether the player should be looking at a hidden block in order for it to be visible. (this function has big performance problems) |
+| defaults | the default block options ([see below](#proximity-block-options)) |
 | hiddenBlocks | Set of blocks to proximity hide. |
 | randomBlocks | Set of blocks to use as proximity material. |
 
 
-### proximity hiddenBlocks
+### proximity block options
 
-Here is an example for hiddenBlocks in a proximity config. A proximity hiddenBlock can have a height limitation.
+The proximity block options contain the blocks hide condition which is explained below and the `useBlockBelow` options which enables the `useBlockBelow` obfuscation mode.
+
+| name | description | default value |
+|--|--|--|
+| above | Above or below the y value | true |
+| y | y value of block (exclusive) | 0 |
+| useBlockBelow | is useBlockBelow obfuscation enabled | true |
+
+Here is an example for hiddenBlocks in a proximity config.
 ```
 hiddenBlocks:
   chest: {}
@@ -78,10 +89,4 @@ hiddenBlocks:
     y: 64
   }
 ```
-The block `chest` has an empty height limit and will all be proximity hidden but the `trapped_chest` will only be proximity hidden above a y value of 64 (exclusive).
-
-| name | description |
-|--|--|
-| above | Above or below the y value |
-| y | y value of block (exclusive) |
-
+The block `chest` has the default height limit and will always be proximity hidden but the `trapped_chest` will only be proximity hidden above a y value of 64 (exclusive).
