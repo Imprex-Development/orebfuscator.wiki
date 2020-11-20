@@ -57,7 +57,7 @@ The block `stone` gets a weight of 4 and `diamond_ore` a weight of 1 which means
 
 There can be multiple proximity configs but a world can only have one proximity config. A proximity config contains a list of blocks that should be hidden, a list of blocks to use as obfuscation material and a list of worlds to obfuscate. As well as a visibility distance and a boolean to enable a fast look at block check.
 
-Since version 5.2.0 there is a new `defaults` section which defines the default hide condition and if the new `useBlockBelow` obfuscation mode should be used. The `useBlockBelow` obfuscation mode will replace proximity blocks with the next valid block (valid block is a block that wouldn't be obfuscation if placed at the proximity blocks location) from below the proximity block.
+Since version 5.1.3 there is a new `defaults` section which defines the default hide condition and if the new `useBlockBelow` obfuscation mode should be used. The `useBlockBelow` obfuscation mode will replace proximity blocks with the next valid block (valid block is a block that wouldn't be obfuscation if placed at the proximity blocks location) from below the proximity block.
 
 | name | description |
 |--|--|
