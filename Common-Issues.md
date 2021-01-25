@@ -9,7 +9,7 @@ This is intended since the whole obfuscation engine that Orebfuscator uses is de
 This could have many reasons so here is a short checklist to see if you did anything wrong:
 
  - Check that the player doesn't have the `orebfuscator.bypass` permission
- - Check if you have installed the latest version of Orebfuscator and ProtocolLib for your game version
+ - Check if you have installed the latest version of [Orebfuscator](https://github.com/Imprex-Development/Orebfuscator/releases) and [ProtocolLib](https://ci.dmulloy2.net/job/ProtocolLib/) for your game version
  - Check if there are any warnings in the console about a wrongly configured config
  - Check if you used the correct world names in the config
  
