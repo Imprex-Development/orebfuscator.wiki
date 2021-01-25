@@ -4,3 +4,6 @@
 * [Home](https://github.com/Imprex-Development/Orebfuscator/wiki)
 * [Config](https://github.com/Imprex-Development/Orebfuscator/wiki/Config)
 * [Permissions](https://github.com/Imprex-Development/Orebfuscator/wiki/Permissions)
+
+# Support
+* [Common Issues](https://github.com/Imprex-Development/Orebfuscator/wiki/Common-Issues)
