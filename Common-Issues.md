@@ -1,5 +1,5 @@
 ## Users experience low FPS
-This is in most cases caused by the rendering engine the game uses because it can't handle defragmented terrain very well. This can be fixed by decreasing the the amount of air that is used for obfuscation.
+This is in most cases caused by the rendering engine because it can't handle defragmented terrain very well. This can be fixed by decreasing the the amount of air that is used for obfuscation.
 Simple decrease the weight of air or remove it completly from your configs `randomBlocks` sections. (Keep in mind there are more than one `randomBlocks` section in the default config).
 
 ## Orebfuscator doesn't hide minecarts
