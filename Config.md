@@ -7,6 +7,7 @@ The config is divided in multiple sections. We will explain each of them in deta
 
 | name | description | default value |
 |--|--|--|
+| checkForUpdates | Enables checking for updates on server startup and when a player with the new `orebfuscator.admin` permission joins | `true` |
 | updateOnBlockDamage | Whether block damage (when a player is in the process of digging/breaking a block) should count as block update. | `true` |
 | bypassNotification | Notify a player that he is bypassing obfuscation. | `true` |
 | initialRadius | Depth of opaque blocks needed for obfuscation. For a value of `1` only surface blocks won't get obfuscated. If the value is `0` all blocks including surface blocks get obfuscated. | `1` |
