@@ -1,6 +1,6 @@
 
 
-The config is divided in multiple sections. We will explain each of them in detail in the following. The current version of the config is `1` and should not be editing unless you have good reason to do so.
+The config is divided in multiple sections. We will explain each of them in detail in the following. The current version of the config is `1` and should not be edited unless you have good reason to do so.
 
 
 ## general
