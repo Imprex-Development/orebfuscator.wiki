@@ -1,3 +1,4 @@
+
 The config is divided in multiple sections (`general`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `1` and should not be edited unless you have good reason to do so.
 
 
@@ -42,6 +43,7 @@ There can be multiple obfuscation configs but a world can only have one obfuscat
 
 ### world matchers
 
+❗ **Since version 5.2.0** (before this would have been a list of plain world names)
 Worlds can be matched in multiple ways. Here is list of all of them:
 | name | description | example | 
 |--|--|--|
