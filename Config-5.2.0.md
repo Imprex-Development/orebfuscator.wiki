@@ -86,7 +86,7 @@ The proximity block options contain the blocks hide condition which is explained
 | name | description | default value |
 |--|--|--|
 | above | Above or below the y value | true |
-| y | y value of block (exclusive) | 0 |
+| y | y value of block (exclusive) (maxY: 2031 - minY: -2032) | 0 |
 | useBlockBelow | is useBlockBelow obfuscation enabled | true |
 
 Here is an example for hiddenBlocks in a proximity config.
