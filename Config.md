@@ -9,6 +9,7 @@ The config is divided in multiple sections (`general`, `cache`, `obfuscation`, `
 | checkForUpdates | Enables checking for updates on server startup and whenever a player with the `orebfuscator.admin` permission joins | `true` |
 | updateOnBlockDamage | Whether block damage (when a player is in the process of digging/breaking a block) should count as block update. | `true` |
 | bypassNotification | Notify a player that he is bypassing obfuscation. | `true` |
+| ignoreSpectator | When enabled stops spectators from revealing proximity obfuscated blocks | `false` |
 | initialRadius | Depth of opaque blocks needed for obfuscation. For a value of `1` only surface blocks won't get obfuscated. If the value is `0` all blocks including surface blocks get obfuscated. | `1` |
 | updateRadius | Radius of neighboring blocks to deobfuscate once a block gets updated (break/explode/etc). | `2` |
 | proximityHiderRunnerSize | How many threads the proximity hider should use. | `2` |
