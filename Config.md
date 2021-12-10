@@ -1,5 +1,6 @@
 
-The config is divided in multiple sections (`general`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `1` and should not be edited unless you have good reason to do so.
+
+The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `1` and should not be edited unless you have good reason to do so.
 
 
 ## general
@@ -10,9 +11,19 @@ The config is divided in multiple sections (`general`, `cache`, `obfuscation`, `
 | updateOnBlockDamage | Whether block damage (when a player is in the process of digging/breaking a block) should count as block update. | `true` |
 | bypassNotification | Notify a player that he is bypassing obfuscation. | `true` |
 | ignoreSpectator | When enabled stops spectators from revealing proximity obfuscated blocks | `false` |
-| initialRadius | Depth of opaque blocks needed for obfuscation. For a value of `1` only surface blocks won't get obfuscated. If the value is `0` all blocks including surface blocks get obfuscated. | `1` |
 | updateRadius | Radius of neighboring blocks to deobfuscate once a block gets updated (break/explode/etc). | `2` |
-| proximityHiderRunnerSize | How many threads the proximity hider should use. | `2` |
+
+
+## advanced
+❗ **Since version 5.2.2** Primarily contains more advanced settings for tuning performance and how system resources are used. Proceed with caution!
+
+| name | description | default value |
+|--|--|--|
+| verbose | Enables more verbose logging | `false` |
+| maxMillisecondPerTick | Maximum millisecond per tick used by the obfuscation dispatcher | `10` |
+| protocolLibThreads | Number of threads used for packet listening with ProtocolLib | `-1` *(-1 uses `{processor count} / 2`)* |
+| obfuscationWorkerThreads | Number of threads used for obfuscation | `-1` *(-1 uses `{processor count}`)* |
+| proximityHiderThreads | Number of threads used for proximity deobfuscation | `-1` *(-1 uses `{processor count} / 2`)* |
 
 
 ## cache
@@ -28,7 +39,6 @@ The cache is used to cache already obfuscated chunks and has two levels. Level o
 | maximumSize | Maximum amount of chunks in memory cache. | `8192` |
 | expireAfterAccess | Time for a chunk in memory to expire. | `30000` *(30s in ms)* |
 | maximumTaskQueueSize | Maximum number of simultaneously queued disk cache tasks. | `32768` |
-| protocolLibThreads | Number of async ProtocolLib threads. | `-1` *(-1 uses processor count)* |
 
 
 ## obfuscation config section
