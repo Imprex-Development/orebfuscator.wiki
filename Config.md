@@ -21,9 +21,9 @@ The config is divided in multiple sections (`general`, `advanced`, `cache`, `obf
 |--|--|--|
 | verbose | Enables more verbose logging | `false` |
 | maxMillisecondPerTick | Maximum millisecond per tick used by the obfuscation dispatcher | `10` |
-| protocolLibThreads | Number of threads used for packet listening with ProtocolLib | `-1`  *(-1 uses `{processor count} / 2`)* |
-| obfuscationWorkerThreads | Number of threads used for obfuscation | `-1` *(-1 uses `{processor count}`)* |
-| proximityHiderThreads | Number of threads used for proximity deobfuscation | `-1` *(-1 uses `{processor count} / 2`)* |
+| protocolLibThreads | Number of threads used for packet listening with ProtocolLib | `-1`<br/>*(-1 uses `{processor count} / 2`)* |
+| obfuscationWorkerThreads | Number of threads used for obfuscation | `-1`<br/>*(-1 uses `{processor count}`)* |
+| proximityHiderThreads | Number of threads used for proximity deobfuscation | `-1`<br/>*(-1 uses `{processor count} / 2`)* |
 
 
 ## cache
