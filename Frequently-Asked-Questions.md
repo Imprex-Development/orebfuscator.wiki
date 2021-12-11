@@ -1,4 +1,4 @@
-# Why use Orebfuscator over Paper's built-in anti-xray?
+## Why use Orebfuscator over Paper's built-in anti-xray?
 * Orebfuscator offers a two level cache for already obfuscated chunks to safe on computing power
 * Orebfuscator provides more advanced configuration to tune every little detail to your liking
 * Orebfuscator adds the proximity hider which is able to hide surface blocks and reveal them should a player be close enough to them
