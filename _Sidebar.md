@@ -6,5 +6,5 @@
 * [Permissions](https://github.com/Imprex-Development/Orebfuscator/wiki/Permissions)
 
 # Support
-* [Frequently-Asked-Questions](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions)
 * [Common Issues](https://github.com/Imprex-Development/Orebfuscator/wiki/Common-Issues)
+* [Frequently Asked Questions](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions)
