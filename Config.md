@@ -1,6 +1,7 @@
 
 
-The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `1` and should not be edited unless you have good reason to do so.
+
+The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `2` and should not be edited unless you have good reason to do so.
 
 
 ## general
@@ -8,10 +9,10 @@ The config is divided in multiple sections (`general`, `advanced`, `cache`, `obf
 | name | description | default value |
 |--|--|--|
 | checkForUpdates | Enables checking for updates on server startup and whenever a player with the `orebfuscator.admin` permission joins | `true` |
-| updateOnBlockDamage | Whether block damage (when a player is in the process of digging/breaking a block) should count as block update. | `true` |
-| bypassNotification | Notify a player that he is bypassing obfuscation. | `true` |
+| updateOnBlockDamage | Whether block damage (when a player is in the process of digging/breaking a block) should count as block update | `true` |
+| bypassNotification | Notify a player that he is bypassing obfuscation | `true` |
 | ignoreSpectator | When enabled stops spectators from revealing proximity obfuscated blocks | `false` |
-| updateRadius | Radius of neighboring blocks to deobfuscate once a block gets updated (break/explode/etc). | `2` |
+| updateRadius | Radius of neighboring blocks to deobfuscate once a block gets updated (break/explode/etc) | `2` |
 
 
 ## advanced
@@ -20,6 +21,7 @@ The config is divided in multiple sections (`general`, `advanced`, `cache`, `obf
 | name | description | default value |
 |--|--|--|
 | verbose | Enables more verbose logging | `false` |
+| useAsyncPacketListener | Whether Orebfuscator should use async or sync ProtocolLib packet listener (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Common-Issues#someall-chunks-arent-sendrendered-world-appears-empty)) | `true` |
 | maxMillisecondPerTick | Maximum millisecond per tick used by the obfuscation dispatcher | `10` |
 | protocolLibThreads | Number of threads used for packet listening with ProtocolLib | `-1` *(-1 uses `{processor count} / 2`)* |
 | obfuscationWorkerThreads | Number of threads used for obfuscation | `-1` *(-1 uses `{processor count}`)* |
@@ -32,31 +34,33 @@ The cache is used to cache already obfuscated chunks and has two levels. Level o
 
 | name | description | default value |
 |--|--|--|
-| enabled | Whether the cache should be used or not. | `true` |
-| baseDirectory | Directory which the cache should be saved to once flushed from memory. This path is relative to the directory your worlds are in. | `'orebfuscator_cache/'` |
-| maximumOpenRegionFiles | Maximum number of concurrently open region files (file descriptors). | `256` |
-| deleteRegionFilesAfterAccess | Minimum amount of time between the last access of region file and its deletion. | `172800000‬` *(2d in ms)* |
-| maximumSize | Maximum amount of chunks in memory cache. | `8192` |
-| expireAfterAccess | Time for a chunk in memory to expire. | `30000` *(30s in ms)* |
-| maximumTaskQueueSize | Maximum number of simultaneously queued disk cache tasks. | `32768` |
+| enabled | Whether the cache should be used or not | `true` |
+| baseDirectory | Directory which the cache should be saved to once flushed from memory. This path is relative to the directory your worlds are in | `'orebfuscator_cache/'` |
+| maximumOpenRegionFiles | Maximum number of concurrently open region files (file descriptors) | `256` |
+| deleteRegionFilesAfterAccess | Minimum amount of time between the last access of region file and its deletion | `172800000‬` *(2d in ms)* |
+| maximumSize | Maximum amount of chunks in memory cache | `8192` |
+| expireAfterAccess | Time for a chunk in memory to expire | `30000` *(30s in ms)* |
+| maximumTaskQueueSize | Maximum number of simultaneously queued disk cache tasks | `32768` |
 
 
 ## obfuscation config section
 
 There can be multiple obfuscation configs but a world can only have one obfuscation config. An obfuscation config contains a list of blocks that should be obfuscated, a list of blocks to use as obfuscation material and a list of worlds to obfuscate. The obfuscation material is weighted which means the higher the weight the higher the chance for this material to be used for obfuscation.
 
-| name | description |
-|--|--|
-| worlds | List of *world matchers* to obfuscate. |
-| enabled | Whether the obfuscation config should be enabled. |
-| hiddenBlocks | Set of blocks to obfuscated. |
-| randomBlocks | Set of blocks to use as obfuscation material. |
+| name | description | default value |
+|--|--|--|
+| enabled | Whether this obfuscation config should be enabled | `true` |
+| worlds | List of *world matchers* to obfuscate |
+| minY | Lowest block to obfuscate | `-2032` (technical possible minimum) |
+| maxY | Highest block to obfuscate | `2031` (technical possible maximum) |
+| hiddenBlocks | Set of blocks to obfuscated |
+| randomBlocks | Set of blocks to use as obfuscation material |
 
 ### world matchers
 
 ❗ **Since version 5.2.0** (before this would have been a list of plain world names)
 Worlds can be matched in multiple ways. Here is list of all of them:
-| name | description | example | 
+| type | description | example | 
 |--|--|--|
 | plain | A plain world name that would only match one specific world with the same name | `world_the_end` |
 | simple glob | A simple [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) (only `*` wildcards are supported as of now) that would match all worlds that match the pattern | `world*end` |
@@ -79,15 +83,17 @@ There can be multiple proximity configs but a world can only have one proximity 
 
 ❗ **Since version 5.1.3** there is a new `defaults` section which defines the default hide condition and if the new `useBlockBelow` obfuscation mode should be used. The `useBlockBelow` obfuscation mode will replace proximity blocks with the next valid block (valid block is a block that wouldn't be obfuscation if placed at the proximity blocks location) from below the proximity block.
 
-| name | description |
-|--|--|
-| worlds | List of [*world matchers*](#world-matchers) to proximity hide. |
-| enabled | Whether the proximity config should be enabled. |
-| distance | Maximum distance between a player and a hidden block in order for it to get deobfuscated. |
-| useFastGazeCheck | Whether the player should be looking at a hidden block in order for it to get deobfuscated. (this function has big performance problems) |
-| defaults | The default block options ([see below](#proximity-block-options)) |
-| hiddenBlocks | Set of blocks to proximity hide. |
-| randomBlocks | Set of blocks to use as proximity material. |
+| name | description | default value |
+|--|--|--|
+| enabled | Whether this proximity config should be enabled | `true` |
+| minY | Lowest block to proximity hide | `-2032` (technical possible minimum) |
+| maxY | Highest block to proximity hide | `2031` (technical possible maximum) |
+| worlds | List of [*world matchers*](#world-matchers) to proximity hide |
+| distance | Maximum distance between a player and a hidden block in order for it to get deobfuscated | `24` |
+| useFastGazeCheck | Whether the player should be looking at a hidden block in order for it to get deobfuscated. (this function has big performance problems) | `false` |
+| defaults | The default block options ([see below](#proximity-block-options)) | `true` |
+| hiddenBlocks | Set of blocks to proximity hide |
+| randomBlocks | Set of blocks to use as proximity material |
 
 
 ### proximity block options
