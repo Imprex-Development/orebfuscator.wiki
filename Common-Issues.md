@@ -6,7 +6,7 @@ Simple decrease the weight of air or remove it entirely from your configs `rando
 ## Orebfuscator doesn't hide entities (minecarts)
 This is intended since the whole obfuscation engine that Orebfuscator uses is designed for hiding blocks not entities. (Meaning Orebfuscator will never support entity obfuscation)
 
-## Some/all chunks aren't send/rendered (world appears empty)
+## Some/all chunks aren't sent/rendered (world appears empty)
 This is still an ongoing issue that we weren't able to fix entirely. However, we found out that replacing the async packet listener with a sync one does decrease the chance of that happening significantly. Thus we recommend to disable the async packet listener in the config if you should encounter this issue. Disabling the async packet listener (`advanced.useAsyncPacketListener`) will not impact the performance in any significantly way since the whole obfuscation process will still be async (off main-thread). The only downside is that players might experience a slight delay between joining the server and getting all chunks send.
 
 ## I don't see any blocks obfuscated
