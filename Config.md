@@ -21,7 +21,7 @@ The config is divided in multiple sections (`general`, `advanced`, `cache`, `obf
 | name | description | default value |
 |--|--|--|
 | verbose | Enables more verbose logging | `false` |
-| useAsyncPacketListener | Whether Orebfuscator should use async or sync ProtocolLib packet listener (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Common-Issues#someall-chunks-arent-sentrendered-world-appears-empty)) | `true` |
+| useAsyncPacketListener | Whether Orebfuscator should use async or sync ProtocolLib packet listener (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#what-exactly-does-useasyncpacketlistener-change)) | `true` |
 | maxMillisecondPerTick | Maximum millisecond per tick used by the obfuscation dispatcher | `10` |
 | protocolLibThreads | Number of threads used for packet listening with ProtocolLib | `-1` *(-1 uses `{processor count} / 2`)* |
 | obfuscationWorkerThreads | Number of threads used for obfuscation | `-1` *(-1 uses `{processor count}`)* |
