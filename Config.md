@@ -1,6 +1,7 @@
 
 
 
+
 The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `2` and should not be edited unless you have good reason to do so.
 
 
@@ -81,7 +82,7 @@ The block `stone` gets a weight of 4 and `diamond_ore` a weight of 1 which means
 
 There can be multiple proximity configs but a world can only have one proximity config. A proximity config contains a list of blocks that should be hidden, a list of blocks to use as obfuscation material and a list of worlds to obfuscate. As well as a visibility distance and a boolean to enable a fast look at block check.
 
-❗ **Since version 5.1.3** there is a new `defaults` section which defines the default hide condition and if the new `useBlockBelow` obfuscation mode should be used. The `useBlockBelow` obfuscation mode will replace proximity blocks with the next valid block (valid block is a block that wouldn't be obfuscation if placed at the proximity blocks location) from below the proximity block.
+❗ **Since version 5.2.2** The `useBlockBelow` obfuscation mode will replace proximity blocks with the next valid block (valid block is a block that wouldn't be obfuscation if placed at the proximity blocks location) from below the proximity block. This should help the obfuscation to blend better into the environment.
 
 | name | description | default value |
 |--|--|--|
@@ -91,28 +92,28 @@ There can be multiple proximity configs but a world can only have one proximity 
 | worlds | List of [*world matchers*](#world-matchers) to proximity hide |
 | distance | Maximum distance between a player and a hidden block in order for it to get deobfuscated | `24` |
 | useFastGazeCheck | Whether the player should be looking at a hidden block in order for it to get deobfuscated. (this function has big performance problems) | `false` |
-| defaults | The default block options ([see below](#proximity-block-options)) | `true` |
+| useBlockBelow | Enables the use block below obfuscation mode | `true` |
 | hiddenBlocks | Set of blocks to proximity hide |
 | randomBlocks | Set of blocks to use as proximity material |
 
 
 ### proximity block options
 
-The proximity block options contain the blocks hide condition which is explained below and the `useBlockBelow` options which enables the `useBlockBelow` obfuscation mode.
+Every block type can have his own constraints which are described in this section. The constraints include the blocks hide condition which is explained below and the `useBlockBelow` options which enables the `useBlockBelow` obfuscation mode.
 
 | name | description | default value |
 |--|--|--|
-| above | Above or below the y value | true |
-| y | y value of block (exclusive) (maxY: 2031 - minY: -2032) | 0 |
-| useBlockBelow | is useBlockBelow obfuscation enabled | true |
+| minY | Lowest block to proximity hide | `-2032` (technical possible minimum)|
+| maxY | Highest block to proximity hide | `2031` (technical possible maximum) |
+| useBlockBelow | Enables the use block below obfuscation mode | `true` |
 
 Here is an example for hiddenBlocks in a proximity config.
 ```
 hiddenBlocks:
   chest: {}
   trapped_chest: {
-    above: true
-    y: 64
+    minY: 64
+    maxY: 2031
   }
 ```
-The block `chest` has the default height limit and will always be proximity hidden but the `trapped_chest` will only be proximity hidden above a y value of 64 (exclusive).
+The block `chest` has the default height limit and will always be proximity hidden but the `trapped_chest` will only be proximity hidden above a y value of 64 (inclusive).
