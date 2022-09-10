@@ -39,6 +39,7 @@ The cache is used to cache already obfuscated chunks and has two levels. Level o
 | baseDirectory | Directory which the cache should be saved to once flushed from memory. This path is relative to the directory your worlds are in | `'orebfuscator_cache/'` |
 | maximumOpenRegionFiles | Maximum number of concurrently open region files (file descriptors) | `256` |
 | deleteRegionFilesAfterAccess | Minimum amount of time between the last access of region file and its deletion | `172800000‬` *(2d in ms)* |
+| enableDiskCache | Whether the disk (level two) cache should be used or not | `true` |
 | maximumSize | Maximum amount of chunks in memory cache | `8192` |
 | expireAfterAccess | Time for a chunk in memory to expire | `30000` *(30s in ms)* |
 | maximumTaskQueueSize | Maximum number of simultaneously queued disk cache tasks | `32768` |
