@@ -1,4 +1,4 @@
-<img src="https://user-images.githubusercontent.com/13753840/213902224-92f7e6ec-bc7e-4fea-8c45-154a202004dd.jpg" />
+<img src="https://user-images.githubusercontent.com/8127996/90323609-eaaa3100-df63-11ea-86df-425089172a9b.png" />
 
 # Getting started
 * [Home](https://github.com/Imprex-Development/Orebfuscator/wiki)
