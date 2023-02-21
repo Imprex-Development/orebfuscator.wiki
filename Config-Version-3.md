@@ -99,7 +99,7 @@ This example would create three different sections internally:
 	* blocks: `cave_air=5`(~14.2%), `deepslate=15`(~42,8%), `stone=15`(~42,8%)
 * section 3:
 	* from y=`5` to y=`2031`
-	* blocks: `cave_air=5`(25%), `stone=15``(75%)
+	* blocks: `cave_air=5`(25%), `stone=15`(75%)
 
 Section 1 for example will only get used as replacement material for blocks between y `-2032` and `-5`. The total weight of the section is `20` = *`5`(`cave_air`) + `15`(`deepslate`)* which results in `cave_air` having a 25% (*`5 / 20`*) chance to get selected and `deepslate` having a 75% (*`15 / 20`*) chance.
 
