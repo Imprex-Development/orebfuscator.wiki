@@ -48,7 +48,7 @@ The cache is used to cache already obfuscated chunks and has two levels. Level o
 
 ## obfuscation config section
 
-This section contains arbitrarily named obfuscation config sections (e.g. `obfsucation-overworld`, `obfsucation-nether`, etc.). Each section can get assigned to multiple worlds but one world may only have on section assign at a time.  An obfuscation section contains a list of blocks that should get obfuscated, a list sections of blocks to use as obfuscation material and a list of worlds to obfuscate.
+This section contains arbitrarily named obfuscation config sections (e.g. `obfsucation-overworld`, `obfsucation-nether`, etc.). Each section can get assigned to multiple worlds but one world may only have one obfuscation section at a time.  An obfuscation section contains a list of blocks that should get obfuscated, a list sections of blocks to use as replacement/obfuscation material and a list of worlds to obfuscate.
 
 | name | description | default value |
 |--|--|--|
@@ -106,7 +106,7 @@ Section 1 for example will only get used as replacement material for blocks betw
 
 ## proximity config section
 
-There can be multiple proximity configs but a world can only have one proximity config. A proximity config contains a list of blocks that should be hidden, a list of blocks to use as obfuscation material and a list of worlds to obfuscate. As well as a visibility distance and a boolean to enable a fast look at block check.
+This section contains arbitrarily named proximity config sections (e.g. `proximity-overworld`, `proximity-nether`, etc.). Each section can get assigned to multiple worlds but one world may only have one proximity section at a time. A proximity section contains a list of blocks that should be hidden, a list sections of blocks to use as replacement/obfuscation material and a list of worlds to obfuscate. As well as a visibility distance and a boolean to enable a fast look at block check.
 
 ❗ **Since version 5.2.2** The `useBlockBelow` obfuscation mode will replace proximity blocks with the next valid block (valid block is a block that wouldn't be obfuscation if placed at the proximity blocks location) from below the proximity block. This should help the obfuscation to blend better into the environment.
 
