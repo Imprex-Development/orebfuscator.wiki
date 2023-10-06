@@ -1,8 +1,3 @@
-
-
-
-
-
 The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `3` and should not be edited unless you have good reason to do so.
 
 
