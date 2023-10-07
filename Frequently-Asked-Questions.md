@@ -2,6 +2,8 @@
 * Orebfuscator offers a two level cache for already obfuscated chunks to safe on computing power
 * Orebfuscator provides more advanced configuration to tune every little detail to your liking
 * Orebfuscator adds the proximity hider which is able to hide surface blocks and reveal them should a player be close enough to them
+   * Support for multiple deobfuscation check such as distance, direction, frustum culling and ray cast culling
+   * Less invasive obfuscation thanks to the block below obfuscation mode
 * Orebfuscator is designed to run in the main game thread as little as possible (which will lessen its impact on TPS)
 * Orebfuscator can hide Tile-/Block-Entities (chest, furnace, etc.) correctly without leaving them in chunk packets
 
