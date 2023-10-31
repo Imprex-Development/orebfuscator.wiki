@@ -1,8 +1,3 @@
-```diff
-- OUTDATED for `5.4.1`
-```
-
-***
 
 The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `3` and should not be edited unless you have good reason to do so.
 
@@ -28,7 +23,11 @@ The config is divided in multiple sections (`general`, `advanced`, `cache`, `obf
 | maxMillisecondPerTick | Maximum millisecond per tick used by the obfuscation dispatcher (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#how-does-maxmillisecondpertick-work)) | `10` |
 | protocolLibThreads | Number of threads used for packet listening with ProtocolLib | `-1` *(-1 uses `{processor count} / 2`)* |
 | obfuscationWorkerThreads | Number of threads used for obfuscation | `-1` *(-1 uses `{processor count}`)* |
+| obfuscationTimeout | Chunk obfuscation timeout in milliseconds, if reached obfuscation for chunk will get cancelled | `10000` |
 | proximityHiderThreads | Number of threads used for proximity deobfuscation | `-1` *(-1 uses `{processor count} / 2`)* |
+| proximityDefaultBucketSize | How many players one proximity thread should handle | `50` |
+| proximityThreadCheckInterval | How often a proximity thread should check if a player needs updates (player position/rotation changed) | `50` |
+| proximityPlayerCheckInterval | How often a player should get proximity updates regardless of position and rotation changes in milliseconds | `5000` |
 
 
 ## cache
@@ -111,6 +110,19 @@ This section contains arbitrarily named proximity config sections (e.g. `proximi
 
 ❗ **Since version 5.2.2** The `useBlockBelow` obfuscation mode will replace proximity blocks with the next valid block (valid block is a block that wouldn't be obfuscation if placed at the proximity blocks location) from below the proximity block. This should help the obfuscation to blend better into the environment.
 
+<table>
+	<tr>
+		<th colspan="2">name</th>
+		<th>description</th>
+		<th>default value</th>
+	</tr>
+	<tr>
+		<td colspan="2">enabled</td>
+		<td>Whether this proximity config should be enabled</td>
+		<td>`true`</td>
+	</tr>
+</table>
+
 | name | description | default value |
 |--|--|--|
 | enabled | Whether this proximity config should be enabled | `true` |
@@ -118,7 +130,11 @@ This section contains arbitrarily named proximity config sections (e.g. `proximi
 | maxY | Highest block to proximity hide | `2031` (technical possible maximum) |
 | worlds | List of [*world matchers*](#world-matchers) to proximity hide |
 | distance | Maximum distance between a player and a hidden block in order for it to get deobfuscated | `24` |
-| useFastGazeCheck | Whether the player should be looking at a hidden block in order for it to get deobfuscated. (this function has big performance problems) | `false` |
+| frustumCulling | For more info see: [`What is frustum culling and how does it work?`](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#what-is-frustum-culling-and-how-does-it-work) | |
+| ├─ enabled | Whether the frustum culling should be enabled or not | `true` |
+| ├─ minDistance | Minimum distance between player and block to be affected by frustum culling | `3` |
+| └─ fov | The camera FOV used for the view frustum | `80` |
+| useRayCastCheck | Whether the player should be looking at a hidden block in order for it to get deobfuscated. (this function has big performance problems) | `false` |
 | useBlockBelow | Enables the use block below obfuscation mode | `true` |
 | hiddenBlocks | Set of blocks to proximity hide |
 | randomBlocks | List of [*randomBlocks sections*](#randomblocks-section) which get used to replace the proximity hidden blocks |
