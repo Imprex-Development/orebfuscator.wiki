@@ -110,19 +110,6 @@ This section contains arbitrarily named proximity config sections (e.g. `proximi
 
 ❗ **Since version 5.2.2** The `useBlockBelow` obfuscation mode will replace proximity blocks with the next valid block (valid block is a block that wouldn't be obfuscation if placed at the proximity blocks location) from below the proximity block. This should help the obfuscation to blend better into the environment.
 
-<table>
-	<tr>
-		<th colspan="2">name</th>
-		<th>description</th>
-		<th>default value</th>
-	</tr>
-	<tr>
-		<td colspan="2">enabled</td>
-		<td>Whether this proximity config should be enabled</td>
-		<td>`true`</td>
-	</tr>
-</table>
-
 | name | description | default value |
 |--|--|--|
 | enabled | Whether this proximity config should be enabled | `true` |
