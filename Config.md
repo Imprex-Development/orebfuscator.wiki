@@ -56,6 +56,7 @@ This section contains arbitrarily named obfuscation config sections (e.g. `obfsu
 | worlds | List of [*world matchers*](#world-matchers) to obfuscate |
 | minY | Lowest block to obfuscate | `-2032` (technical possible minimum) |
 | maxY | Highest block to obfuscate | `2031` (technical possible maximum) |
+| layerObfuscation | When enabled uses one block type per Y layer per chunk (engine-mode: 3) | `false` |
 | hiddenBlocks | Set of blocks to obfuscated |
 | randomBlocks | List of [*randomBlocks sections*](#randomblocks-section) which get used to replace the obfuscated blocks |
 
