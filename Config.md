@@ -56,7 +56,7 @@ This section contains arbitrarily named obfuscation config sections (e.g. `obfsu
 | worlds | List of [*world matchers*](#world-matchers) to obfuscate |
 | minY | Lowest block to obfuscate | `-2032` (technical possible minimum) |
 | maxY | Highest block to obfuscate | `2031` (technical possible maximum) |
-| layerObfuscation | When enabled uses one block type per Y layer per chunk (engine-mode: 3) | `false` |
+| layerObfuscation | When enabled uses one block type per Y layer per chunk (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#what-is-layerobfuscation-and-what-are-its-use-cases)) | `false` |
 | hiddenBlocks | Set of blocks to obfuscated |
 | randomBlocks | List of [*randomBlocks sections*](#randomblocks-section) which get used to replace the obfuscated blocks |
 
@@ -120,7 +120,7 @@ This section contains arbitrarily named proximity config sections (e.g. `proximi
 | distance | Maximum distance between a player and a hidden block in order for it to get deobfuscated | `24` |
 | frustumCulling | For more info see: [`What is frustum culling and how does it work?`](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#what-is-frustum-culling-and-how-does-it-work) | |
 | ├─ enabled | Whether the frustum culling should be enabled or not | `true` |
-| ├─ minDistance | Minimum distance between player and block to be affected by frustum culling | `3` |
+| ├─ minDistance | Minimum distance between player and block to be affected by frustum culling. Every block closer than this distance will ignore frustum culling | `3` |
 | └─ fov | The camera FOV used for the view frustum | `80` |
 | useRayCastCheck | Whether the player should be looking at a hidden block in order for it to get deobfuscated. (this function has big performance problems) | `false` |
 | useBlockBelow | Enables the use block below obfuscation mode | `true` |
