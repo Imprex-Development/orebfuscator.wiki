@@ -57,7 +57,7 @@ This section contains arbitrarily named obfuscation config sections (e.g. `obfsu
 | minY | Lowest block to obfuscate | `-2032` (technical possible minimum) |
 | maxY | Highest block to obfuscate | `2031` (technical possible maximum) |
 | layerObfuscation | When enabled uses one block type per Y layer per chunk (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#what-is-layerobfuscation-and-what-are-its-use-cases)) | `false` |
-| hiddenBlocks | Set of blocks to obfuscated |
+| hiddenBlocks | Set of blocks to be obfuscated |
 | randomBlocks | List of [*randomBlocks sections*](#randomblocks-section) which get used to replace the obfuscated blocks |
 
 ### world matchers
