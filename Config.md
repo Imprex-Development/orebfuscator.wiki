@@ -121,7 +121,7 @@ This section contains arbitrarily named proximity config sections (e.g. `proximi
 | ├─ enabled | Whether the frustum culling should be enabled or not | `true` |
 | ├─ minDistance | Minimum distance between player and block to be affected by frustum culling. Every block closer than this distance will ignore frustum culling | `3` |
 | └─ fov | The camera FOV used for the view frustum | `80` |
-| rayCastCheck | For more info see: [`What is the ray cast check?`](https://github.com/Imprex-Development/orebfuscator/wiki/Frequently-Asked-Questions#what-is-the-ray-cast-check) | |
+| rayCastCheck | For more info see: [`What is ray cast checking?`](https://github.com/Imprex-Development/orebfuscator/wiki/Frequently-Asked-Questions#what-is-ray-cast-checking) | |
 | ├─ enabled | Whether ray cast checking should be enabled or not | `false` |
 | └─ onlyCheckCenter | If enable will decrease accuracy slightly but improve performance of ray cast checking because fewer rays are casted | `false` |
 | useRayCastCheck | Whether the player should be looking at a hidden block in order for it to get deobfuscated. (this function has big performance problems) | `false` |
