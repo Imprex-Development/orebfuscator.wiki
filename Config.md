@@ -1,4 +1,5 @@
 
+
 The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `3` and should not be edited unless you have good reason to do so.
 
 
@@ -19,9 +20,7 @@ The config is divided in multiple sections (`general`, `advanced`, `cache`, `obf
 | name | description | default value |
 |--|--|--|
 | verbose | Enables more verbose logging. Mostly useful as an extra diagnostic step. | `false` |
-| useAsyncPacketListener | Whether Orebfuscator should use async or sync ProtocolLib packet listeners (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#what-exactly-does-useasyncpacketlistener-change)) | `true` |
 | maxMillisecondPerTick | Maximum millisecond per tick used by the obfuscation dispatcher (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#how-does-maxmillisecondpertick-work)) | `10` |
-| protocolLibThreads | Number of threads used for packet listening with ProtocolLib | `-1` *(-1 uses `{processor count} / 2`)* |
 | obfuscationWorkerThreads | Number of threads used for obfuscation | `-1` *(-1 uses `{processor count}`)* |
 | obfuscationTimeout | Chunk obfuscation timeout in milliseconds, if reached obfuscation for chunk will get cancelled | `10000` |
 | proximityHiderThreads | Number of threads used for proximity deobfuscation | `-1` *(-1 uses `{processor count} / 2`)* |
@@ -122,6 +121,9 @@ This section contains arbitrarily named proximity config sections (e.g. `proximi
 | ├─ enabled | Whether the frustum culling should be enabled or not | `true` |
 | ├─ minDistance | Minimum distance between player and block to be affected by frustum culling. Every block closer than this distance will ignore frustum culling | `3` |
 | └─ fov | The camera FOV used for the view frustum | `80` |
+| rayCastCheck | For more info see: [`What is the ray cast check?`](https://github.com/Imprex-Development/orebfuscator/wiki/Frequently-Asked-Questions#what-is-the-ray-cast-check) | |
+| ├─ enabled | Whether ray cast checking should be enabled or not | `false` |
+| └─ onlyCheckCenter | If enable will decrease accuracy slightly but improve performance of ray cast checking because fewer rays are casted | `false` |
 | useRayCastCheck | Whether the player should be looking at a hidden block in order for it to get deobfuscated. (this function has big performance problems) | `false` |
 | useBlockBelow | Enables the use block below obfuscation mode | `true` |
 | hiddenBlocks | Set of blocks to proximity hide |
