@@ -16,7 +16,7 @@ This is strongly simplified. We calculate the players view frustum (camera view)
 ## What is the ray cast check?
 The ray cast check is a process used to determine if a player can see a proximity block within range without any obstructions. This operation is computationally intensive, so it is not enabled by default.
 
-To enhance performance, we offer the onlyCheckCenter option. When enabled, this option checks only if the center of a block is visible, rather than checking all edges and corners. This improves performance per block but reduces accuracy. Despite the decrease in accuracy, we recommend enabling this option when using ray cast checks for better performance.
+To enhance performance, we offer the `onlyCheckCenter` option. When enabled, this option checks only if the center of a block is visible, rather than checking all edges and corners. This improves performance per block but reduces accuracy. Despite the decrease in accuracy, we recommend enabling this option when using ray cast checks for better performance.
 
 ## How does maxMillisecondPerTick work?
 Every time we need to load neighboring chunks we have to do it in the servers main thread. To limit the amount of performance impact on the main thread we try to limit the amount of time we take every tick to get those chunks. The way it works is we check every four chunks we loaded how much time it took and stop loading chunks if the threshold is reached. That would mean that Orebfuscator shouldn't under normal circumstances take more time then the set limit (default 10ms).
