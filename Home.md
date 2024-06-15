@@ -2,12 +2,12 @@
 Welcome to the official Orebfuscator Wiki!
 
 ## What is Orebfuscator?
-Orebfuscator is plugin for Spigot based Minecraft Servers that modifies packets in order to hide blocks of interest from X-Ray Clients and Texture Packs. Thus it doesn't modify your world and is safe to use.
+Orebfuscator empowers server owners to protect their server from X-Ray Clients and Texture Packs, all while offering a high degree of configurability. This is achieved through modifying network packets without altering your game world, guaranteeing a secure and reliable experience for users. With Orebfuscator, you can tailor the settings to suit your server's needs, ensuring precise control over the visibility of specific blocks. This means that not only does Orebfuscator safeguard your world's integrity, but it also empowers you to fine-tune your Anti-X-Ray measures for the best gameplay experience.
 
-### Features:
-* Plug & Play
-* Highly configurable config
-* Support for Spigot based servers 1.9.4+ (only tested on spigot)
-* Obfuscate blocks based on their light level
-* Hide block entities like Chests and Furnaces
-* Make blocks in a players proximity visible based on their distance an
+### Features
+* Seamless Integration: Plug & Play functionality for effortless use.
+* Extensive Configuration: Highly customizable settings to tailor the experience to your liking.
+* Server Compatibility: Designed for Spigot-based servers 1.9.4 and newer (primarily tested on Spigot).
+* Block Obfuscation: Conceal non-visible blocks from players' view.
+* Block-Entity Support: Hide block entities such as Chests and Furnaces.
+* Dynamic Block Visibility: Adjust block visibility based on player proximity and distance.
