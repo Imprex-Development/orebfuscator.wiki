@@ -13,8 +13,8 @@ The proximity hider obfuscates surface-level blocks and reveals them to nearby p
 ## What is frustum culling and how does it work?
 This is strongly simplified. We calculate the players view frustum (camera view) every proximity update and check if a proximity block is inside the cameras view if it isn't it won't get deobfuscated. The frustum uses the players position, rotation, aspect ratio of `16:9` and the configured FOV to calculate the exact camera view the player would have if he had the same FOV and aspect ratio. This will force x-ray players to spin like crazy if the want to deobfuscate proximity blocks. The frustum culling is just another "bonus" check after the distance check passes meaning the player still has to be close to block for it to appear. (here is the proximity code: [https://github.com/Imprex-Developme...ebfuscator/proximity/ProximityWorker.java](https://github.com/Imprex-Development/orebfuscator/blob/709e9872b334295eb82fb619c809cd96554d42b9/orebfuscator-plugin/src/main/java/net/imprex/orebfuscator/proximity/ProximityWorker.java#L85))
 
-## What is the ray cast check?
-The ray cast check is a process used to determine if a player can see a proximity block within range without any obstructions. This operation is computationally intensive, so it is not enabled by default.
+## What is ray cast checking?
+Ray cast checking is a process used to determine if a player can see a proximity block within range without any obstructions. This operation is computationally intensive, so it is not enabled by default.
 
 To enhance performance, we offer the `onlyCheckCenter` option. When enabled, this option checks only if the center of a block is visible, rather than checking all edges and corners. This improves performance per block but reduces accuracy. Despite the decrease in accuracy, we recommend enabling this option when using ray cast checks for better performance.
 
