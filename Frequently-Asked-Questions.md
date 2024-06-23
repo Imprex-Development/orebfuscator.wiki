@@ -21,7 +21,7 @@ To enhance performance, we offer the `onlyCheckCenter` option. When enabled, thi
 ## How does maxMillisecondPerTick work?
 Every time we need to load neighboring chunks we have to do it in the servers main thread. To limit the amount of performance impact on the main thread we try to limit the amount of time we take every tick to get those chunks. The way it works is we check every four chunks we loaded how much time it took and stop loading chunks if the threshold is reached. That would mean that Orebfuscator shouldn't under normal circumstances take more time then the set limit (default 10ms).
 
-## What is layerObfuscation and what are its use cases?
+## What is layerObfuscation and when to use it?
 If the `layerObfuscation` option is enabled for a world, Orebfuscator will consistently utilize the same random block for obfuscation within each y-layer per chunk. This results in smaller packet sizes and better compression rates for chunk data, which leads to reduced network traffic. While this feature may occasionally improve FPS (frames per second) on older systems that struggle with small random air gaps in chunks, its primary purpose is to lessen the strain on your server's network. It's important to note that `layerObfuscation` should primarily be utilized for this purpose and not for other gameplay-related reasons because it is unknown if sophisticated hacking clients could abuse this feature. Below is an example demonstrating how `layerObfuscation` might appear in action:
 ![layerObfuscation example](https://github.com/Imprex-Development/orebfuscator/assets/8127996/fb7a4afb-96b9-4a55-8277-9b429935e4be)
 
