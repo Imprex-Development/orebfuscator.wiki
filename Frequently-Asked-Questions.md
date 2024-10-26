@@ -7,6 +7,9 @@
 * Orebfuscator is designed to run in the main game thread as little as possible (which will lessen its impact on TPS)
 * Orebfuscator can hide Tile-/Block-Entities (chest, furnace, etc.) correctly without leaving them in chunk packets
 
+## What blocks are hidden by the block obfuscation?
+The block obfuscation feature in Orebfuscator is designed to hide only blocks that are fully enclosed on all six sides by other opaque blocks, such as stone or dirt. This careful selection ensures that only completely hidden blocks remain obfuscated, allowing surface blocks and partially exposed blocks to stay visible. By preserving the visibility of surface blocks, legitimate players can explore and build without disruption, maintaining a natural and immersive gameplay experience.
+
 ## What is the proximity hider?
 The proximity hider is a specialized feature in Orebfuscator that conceals surface blocks and reveals them only when players come close enough. Surface blocks refer to any blocks exposed to non-full or non-opaque blocks, such as air, water, or transparent blocks. By focusing on obfuscating these exposed blocks, the proximity hider creates a seamless illusion of a natural landscape, preventing players from using x-ray to detect hidden resources near the surface while allowing non-xray players to experience an unobstructed world.
 
