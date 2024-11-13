@@ -1,5 +1,6 @@
 
 
+
 The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `3` and should not be edited unless you have good reason to do so.
 
 
@@ -20,13 +21,15 @@ The config is divided in multiple sections (`general`, `advanced`, `cache`, `obf
 | name | description | default value |
 |--|--|--|
 | verbose | Enables more verbose logging. Mostly useful as an extra diagnostic step. | `false` |
-| maxMillisecondPerTick | Maximum millisecond per tick used by the obfuscation dispatcher (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#how-does-maxmillisecondpertick-work)) | `10` |
-| obfuscationWorkerThreads | Number of threads used for obfuscation | `-1` *(-1 uses `{processor count}`)* |
-| obfuscationTimeout | Chunk obfuscation timeout in milliseconds, if reached obfuscation for chunk will get cancelled | `10000` |
-| proximityHiderThreads | Number of threads used for proximity deobfuscation | `-1` *(-1 uses `{processor count} / 2`)* |
-| proximityDefaultBucketSize | How many players one proximity thread should handle | `50` |
-| proximityThreadCheckInterval | How often a proximity thread should check if a player needs updates (player position/rotation changed) | `50` |
-| proximityPlayerCheckInterval | How often a player should get proximity updates regardless of position and rotation changes in milliseconds | `5000` |
+| obfuscation |
+| ├─ threads | Number of threads used for obfuscation | `-1` *(-1 uses `{processor count}`)* |
+| ├─ timeout | Chunk obfuscation timeout in milliseconds, if reached obfuscation for chunk will get cancelled | `10000` |
+| └─ maxMillisecondsPerTick | Maximum millisecond per tick used by the obfuscation dispatcher (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#how-does-maxmillisecondpertick-work)) | `10` |
+| proximity |
+| ├─ threads | Number of threads used for proximity deobfuscation | `-1` *(-1 uses `{processor count} / 2`)* |
+| ├─ defaultBucketSize | How many players one proximity thread should handle | `50` |
+| ├─ threadCheckInterval | How often a proximity thread should check if a player needs updates (player position/rotation changed) | `50` |
+| └─ playerCheckInterval | How often a player should get proximity updates regardless of position and rotation changes in milliseconds | `5000` |
 
 
 ## cache
@@ -36,13 +39,15 @@ The cache is used to cache already obfuscated chunks and has two levels. Level o
 | name | description | default value |
 |--|--|--|
 | enabled | Whether the cache should be used or not | `true` |
-| baseDirectory | Directory which the cache should be saved to once flushed from memory. This path is relative to the directory your worlds are in | `'orebfuscator_cache/'` |
-| maximumOpenRegionFiles | Maximum number of concurrently open region files (file descriptors) | `256` |
-| deleteRegionFilesAfterAccess | Minimum amount of time between the last access of region file and its deletion | `172800000‬` *(2d in ms)* |
-| enableDiskCache | Whether the disk (level two) cache should be used or not | `true` |
-| maximumSize | Maximum amount of chunks in memory cache | `8192` |
-| expireAfterAccess | Time for a chunk in memory to expire | `30000` *(30s in ms)* |
-| maximumTaskQueueSize | Maximum number of simultaneously queued disk cache tasks | `32768` |
+| memoryCache | Memory cache related settings | |
+| ├─ maximumSize | Maximum amount of chunks in memory cache  | `32768` |
+| └─ expireAfterAccess | Time for a chunk in memory to expire | `60000` *(60s in ms)*  |
+| diskCache | Disk cache related settings | |
+| ├─ enabled | Whether the disk (level two) cache should be used or not | `true` |
+| ├─ directory | Directory which the cache should be saved to once flushed from memory. This path is relative to the directory your worlds are in | `'orebfuscator_cache/'` |
+| ├─ maximumOpenFiles | Maximum number of concurrently open region files (file descriptors) | `256` |
+| ├─ deleteFilesAfterAccess | Minimum amount of time between the last access of region file and its deletion | `172800000‬` *(2d in ms)* |
+| └─ maximumTaskQueueSize | Maximum number of simultaneously queued disk cache tasks | `32768` |
 
 
 ## obfuscation config section
@@ -122,9 +127,8 @@ This section contains arbitrarily named proximity config sections (e.g. `proximi
 | ├─ minDistance | Minimum distance between player and block to be affected by frustum culling. Every block closer than this distance will ignore frustum culling | `3` |
 | └─ fov | The camera FOV used for the view frustum | `80` |
 | rayCastCheck | For more info see: [`What is ray cast checking?`](https://github.com/Imprex-Development/orebfuscator/wiki/Frequently-Asked-Questions#what-is-ray-cast-checking) | |
-| ├─ enabled | Whether ray cast checking should be enabled or not | `false` |
+| ├─ enabled | Whether ray cast checking should be enabled or not (This may have a big performance impact) | `false` |
 | └─ onlyCheckCenter | If enable will decrease accuracy slightly but improve performance of ray cast checking because fewer rays are casted | `false` |
-| useRayCastCheck | Whether the player should be looking at a hidden block in order for it to get deobfuscated. (this function has big performance problems) | `false` |
 | useBlockBelow | Enables the use block below obfuscation mode | `true` |
 | hiddenBlocks | Set of blocks to proximity hide |
 | randomBlocks | List of [*randomBlocks sections*](#randomblocks-section) which get used to replace the proximity hidden blocks |
