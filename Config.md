@@ -62,7 +62,7 @@ This section contains arbitrarily named obfuscation config sections (e.g. `obfsu
 | minY | Lowest block to obfuscate | `-2032` (technical possible minimum) |
 | maxY | Highest block to obfuscate | `2031` (technical possible maximum) |
 | layerObfuscation | When enabled uses one block type per Y layer per chunk (for further information click [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#what-is-layerobfuscation-and-when-to-use-it)) | `false` |
-| hiddenBlocks | Set of blocks to be obfuscated |
+| hiddenBlocks | Set of [_blocks or block tags_](#block-and-block-tags) |
 | randomBlocks | List of [*randomBlocks sections*](#randomblocks-section) which get used to replace the obfuscated blocks |
 
 ### world matchers
@@ -75,9 +75,40 @@ Worlds can be matched in multiple ways. Here is list of all of them:
 | simple glob | A simple [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) (only `*` wildcards are supported as of now) that would match all worlds that match the pattern | `world*end` |
 | regex pattern | An arbitrary regex pattern (has to be prefixed with `regex(<pattern>)`) that would match all worlds that match the pattern | `regex(world.+end)` |
 
+### block and block tags
+
+❗ **Since version 5.5.5** both individual blocks and block tags are supported in all config sections.
+
+A **block** is specified by its [block resource location](https://minecraft.wiki/w/Java_Edition_data_values#Blocks), e.g. `minecraft:stone` or `minecraft:chest`.
+
+A **block tag** is also a resource location, but it refers to a _set_ of blocks defined by [Minecraft](https://minecraft.wiki/w/Block_tag_%28Java_Edition%29) or datapacks. Tags let you include multiple blocks at once without listing each individually. Tags must be written in the form: `tag(<tag-resource-location>)`.
+
+For example `tag(minecraft:anvil)` will expand to all anvil variants: 
+-  `minecraft:anvil`
+- `minecraft:chipped_anvil`
+- `minecraft:damaged_anvil`
+
+Using block tags makes it easier to configure Orebfuscator consistently without needing to keep track of every variant of a block.
+
 ### randomBlocks section
 
-The `randomBlocks` sections can be arbitrarily named (e.g. `section-global`, `section-stone`, etc.). Each consists of a height limit and a list of weighted blocks. The height limit can used to fill certain parts of a world with different blocks based on their height (e.g. use `deeplsate` ores below `y` zero). The weight of a block determines how likely it is to get chosen as replacement block for an obfuscated block. If multiple sections target the same height then they will simply get merged. Here is a simple example:  
+The `randomBlocks` sections can be arbitrarily named (e.g. `section-global`, `section-stone`, etc.). Each consists of a height limit and a list of weighted entries.
+
+The entries can be either:
+-   **blocks** (e.g. `minecraft:stone`)
+-   **block tags** (e.g. `tag(minecraft:anvil)`)
+
+When a **block tag** is used, its given weight will be **shared equally among all blocks inside the tag**.  For example `tag(minecraft:anvil)` expands to three blocks (`anvil`, `chipped_anvil`, `damaged_anvil`), each will receive weight `(15 / 3) = 5` if the whole tag had a weight of `15`. This prevents tags from being disproportionately more likely to appear compared to single blocks.
+
+Blocks and tags can be mixed in the same section. If the same block appears multiple times (directly or via multiple tags), all weights for that block are **added together**. For example:
+```yml
+minecraft:damaged_anvil: 2
+tag(minecraft:anvil): 15
+```
+results in the block `minecraft:damaged_anvil` having total weight `7` (`2` direct + `(15 / 3) = 5` from tag).
+
+The height limit can be used to fill certain parts of a world with different replacement materials based on their Y level (e.g. using `deepslate` ores below `y=0`). The resulting weighted set is used to randomly select replacement blocks. If multiple sections target the same height range, they are merged.
+
 ```yml
 randomBlocks:
   section-air:
@@ -90,6 +121,7 @@ randomBlocks:
     maxY: 2031
     blocks:
       minecraft:stone: 15
+      tag(minecraft:anvil): 15
   section-deepslate:
     minY: -2032
     maxY: 5
@@ -102,10 +134,10 @@ This example would create three different sections internally:
 	* blocks: `cave_air=5`(25%), `deepslate=15`(75%)
 * section 2:
 	* from y=`-5` to y=`5` 
-	* blocks: `cave_air=5`(~14.2%), `deepslate=15`(~42,8%), `stone=15`(~42,8%)
+	* blocks: `cave_air=5`(~14.3%), `deepslate=15`(~42.9%), `stone=15`(~42.9%)
 * section 3:
 	* from y=`5` to y=`2031`
-	* blocks: `cave_air=5`(25%), `stone=15`(75%)
+	* blocks: `cave_air=5`(~14.3%), `stone=15`(~42.9%), `anvil=5`(~14.3%), `chipped_anvil=5`(~14.3%), `damaged_anvil=5`(~14.3%)
 
 Section 1 for example will only get used as replacement material for blocks between y `-2032` and `-5`. The total weight of the section is `20` = *`5`(`cave_air`) + `15`(`deepslate`)* which results in `cave_air` having a 25% (*`5 / 20`*) chance to get selected and `deepslate` having a 75% (*`15 / 20`*) chance.
 
@@ -131,7 +163,7 @@ This section contains arbitrarily named proximity config sections (e.g. `proximi
 | ├─ enabled | Whether ray cast checking should be enabled or not (This may have a big performance impact) | `false` |
 | └─ onlyCheckCenter | If enable will decrease accuracy slightly but improve performance of ray cast checking because fewer rays are casted | `false` |
 | useBlockBelow | Enables the use block below obfuscation mode | `true` |
-| hiddenBlocks | Set of blocks to proximity hide |
+| hiddenBlocks | Set of [_blocks or block tags_](#block-and-block-tags) to proximity hide |
 | randomBlocks | List of [*randomBlocks sections*](#randomblocks-section) which get used to replace the proximity hidden blocks |
 
 
