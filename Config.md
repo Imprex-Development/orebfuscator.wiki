@@ -1,7 +1,8 @@
 
 
 
-The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `4` and should not be edited unless you have good reason to do so.
+
+The config is divided in multiple sections (`general`, `advanced`, `cache`, `obfuscation`, `proximity`). We will explain each of them in detail in the following. The current version of the config is `5` and should not be edited unless you have good reason to do so.
 
 
 ## general
@@ -72,7 +73,7 @@ Worlds can be matched in multiple ways. Here is list of all of them:
 |--|--|--|
 | plain | A plain world name that would only match one specific world with the same name | `world_the_end` |
 | simple glob | A simple [glob pattern](https://en.wikipedia.org/wiki/Glob_(programming)) (only `*` wildcards are supported as of now) that would match all worlds that match the pattern | `world*end` |
-| regex pattern | An arbitrary regex pattern (has to be prefixed with `regex:`) that would match all worlds that match the pattern | `regex:world.+end` |
+| regex pattern | An arbitrary regex pattern (has to be prefixed with `regex(<pattern>)`) that would match all worlds that match the pattern | `regex(world.+end)` |
 
 ### randomBlocks section
 
