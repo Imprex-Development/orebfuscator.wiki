@@ -1,4 +1,8 @@
-<img src="https://user-images.githubusercontent.com/8127996/90323609-eaaa3100-df63-11ea-86df-425089172a9b.png" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/fdcf8297-4bec-46e0-b67b-06ffdfa68618">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/d201df86-56dd-43ef-8913-538a72ede5b3">
+  <img alt="Fallback image description" src="https://github.com/user-attachments/assets/d201df86-56dd-43ef-8913-538a72ede5b3">
+</picture>
 
 # Getting started
 * [Home](https://github.com/Imprex-Development/Orebfuscator/wiki)
