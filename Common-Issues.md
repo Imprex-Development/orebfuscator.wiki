@@ -1,6 +1,10 @@
 
 ## Users experience low FPS
-This is in most cases caused by the rendering engine because it can't handle defragmented terrain very well. This can be fixed by decreasing the the amount of air that is used for obfuscation. Simple decrease the weight of air (all types of air: `cave_air`, `void_air` or `air`) or remove it entirely from your configs `randomBlocks` sections. (Keep in mind there are more than one `randomBlocks` section in the default config). The reason for using `air` in the first place is to prevent cave finders from working properly.
+In most cases, this issue is caused by the client-side rendering engine struggling to efficiently process highly fragmented terrain. A common way to mitigate this is to reduce the amount of air blocks used for obfuscation.
+
+Lower the weight of `cave_air`, `void_air`, and `air`, or remove them from all randomBlocks sections in your config. There may be multiple sections to update. Air is used to disrupt cave-finding tools, so reducing it may slightly weaken that protection but improves performance.
+
+A less aggressive option is to enable layer-based obfuscation. This provides a smaller FPS improvement but keeps block distribution more stable. Set layerObfuscation to true in each obfuscation config section. More info [here](https://github.com/Imprex-Development/Orebfuscator/wiki/Frequently-Asked-Questions#what-is-layerobfuscation-and-when-to-use-it)
 
 ## Orebfuscator doesn't hide entities (minecarts)
 This is intended since the whole obfuscation engine that Orebfuscator uses is designed for hiding blocks not entities. (Meaning Orebfuscator will never support entity obfuscation)
